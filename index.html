@@ -3,303 +3,1713 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sizhe Cheng</title>
+<title>Sizhe Cheng | HCI &amp; Visual Analytics</title>
 <meta name="description" content="Sizhe Cheng. M.Eng. by Research at Nanyang Technological University. Human-computer interaction and visual analytics for large language models.">
-<meta property="og:title" content="Sizhe Cheng">
+<meta property="og:title" content="Sizhe Cheng | HCI &amp; Visual Analytics">
 <meta property="og:description" content="HCI and visual analytics for large language models. Interactive systems for RAG, program evolution, and mobile visualization.">
 <meta property="og:type" content="profile">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="icon" type="image/jpeg" href="./assets/avatar-cartoon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#ffffff;
-    --fg:#1c1f24;
-    --muted:#63707e;
-    --faint:#8a95a1;
-    --line:#e6e9ed;
-    --accent:#1f3864;
-    --chip-bg:#f1f4f9;
-    --card:#fafbfc;
-    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Songti SC",serif;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  :root {
+    --font-heading: "Quicksand", "Nunito", sans-serif;
+    --font-body: "Nunito", "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --color-primary: #5b84c8;
+    --color-primary-light: #eef4fd;
+    --color-primary-dark: #4369ab;
+    --color-accent: #8fb3ea;
+    --color-accent-light: #f4f8fe;
+    --color-blush: #e0728b;
+    --color-blush-light: #fef0f3;
+    --color-text: #2d3748;
+    --color-text-light: #718096;
+    --color-text-muted: #94a3b8;
+    --color-bg: #ffffff;
+    --color-bg-alt: #f9fafb;
+    --color-bg-card: #ffffff;
+    --color-border: #e2e8f0;
+    --color-border-light: #edf2f7;
+    --color-link: #5b84c8;
+    --color-link-hover: #4369ab;
+    --shadow-sm: 0 1px 3px rgba(45, 55, 72, 0.06), 0 1px 2px rgba(45, 55, 72, 0.04);
+    --shadow-md: 0 4px 10px rgba(91, 132, 200, 0.08), 0 2px 4px rgba(45, 55, 72, 0.03);
+    --shadow-lg: 0 10px 26px rgba(91, 132, 200, 0.14), 0 4px 10px rgba(45, 55, 72, 0.05);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --max-width: 1180px;
+    --nav-height: 64px;
+    --transition: 0.25s ease;
   }
-  @media (prefers-color-scheme:dark){
-    :root{
-      --bg:#14171a; --fg:#e7eaee; --muted:#9aa5b1; --faint:#78828d;
-      --line:#262b31; --accent:#8fb3e8; --chip-bg:#1d2228; --card:#181c20;
+
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-height) + 20px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.72;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: var(--color-link);
+    text-decoration: none;
+    transition: color var(--transition);
+  }
+
+  a:hover {
+    color: var(--color-link-hover);
+    text-decoration: underline;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Sticky Pill Navigation ---------- */
+  .top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    height: var(--nav-height);
+    transition: all var(--transition);
+  }
+
+  .top-nav.scrolled {
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 2px 14px rgba(91, 132, 200, 0.1);
+  }
+
+  .nav-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primary) !important;
+    text-decoration: none !important;
+    letter-spacing: -0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.2s ease;
+  }
+
+  .nav-logo:hover {
+    opacity: 0.78;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-links a {
+    display: inline-block;
+    padding: 6px 17px;
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-text-light);
+    border-radius: 50px;
+    transition: all var(--transition);
+    text-decoration: none !important;
+  }
+
+  .nav-links a:hover {
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+  }
+
+  .nav-links a.active {
+    color: #ffffff;
+    background: var(--color-primary);
+  }
+
+  .nav-links a.nav-pill-soft {
+    color: var(--color-blush);
+    background: var(--color-blush-light);
+  }
+
+  .nav-links a.nav-pill-soft:hover {
+    color: #ffffff;
+    background: var(--color-blush);
+  }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+  }
+
+  .nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--color-text);
+    border-radius: 2px;
+    transition: all var(--transition);
+  }
+
+  /* ---------- Views ---------- */
+  .page-view {
+    display: none;
+    animation: fadeUp 0.28s ease;
+  }
+
+  .page-view.active {
+    display: block;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- Hero Section ---------- */
+  .hero {
+    padding-top: calc(var(--nav-height) + 46px);
+    padding-bottom: 44px;
+    background: linear-gradient(180deg, var(--color-bg-alt) 0%, var(--color-bg) 100%);
+  }
+
+  .hero-content {
+    display: flex;
+    gap: 44px;
+    align-items: flex-start;
+  }
+
+  .hero-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .hero-name {
+    font-family: var(--font-heading);
+    font-size: 2.55rem;
+    font-weight: 700;
+    color: var(--color-text);
+    letter-spacing: -0.03em;
+    margin-bottom: 4px;
+    line-height: 1.18;
+  }
+
+  .hero-subtitle {
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-light);
+    margin-bottom: 16px;
+  }
+
+  .hero-bio p {
+    margin-bottom: 13px;
+    font-size: 0.96rem;
+    line-height: 1.78;
+    color: var(--color-text);
+  }
+
+  .hero-bio strong {
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  .expandable-content {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.45s ease, opacity 0.3s ease;
+  }
+
+  .expandable-content.expanded {
+    max-height: 900px;
+    opacity: 1;
+  }
+
+  .more-btn {
+    display: inline-block;
+    background: none;
+    border: none;
+    color: var(--color-link);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 0;
+    transition: color var(--transition);
+    font-family: var(--font-body);
+  }
+
+  .more-btn:hover {
+    color: var(--color-link-hover);
+    text-decoration: underline;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 14px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .hero-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--color-bg);
+    color: var(--color-text-light);
+    border: 1.5px solid var(--color-border);
+    transition: all var(--transition);
+    text-decoration: none !important;
+    position: relative;
+  }
+
+  .hero-icon-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }
+
+  .hero-icon-btn:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    background: var(--color-primary-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .hero-icon-btn::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: var(--color-text);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+  }
+
+  .hero-icon-btn:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .hero-portrait {
+    flex-shrink: 0;
+    width: 320px;
+    text-align: center;
+  }
+
+  .portrait-frame {
+    width: 292px;
+    height: 292px;
+    margin: 0 auto;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: var(--shadow-lg);
+    border: 3px solid #ffffff;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  }
+
+  .portrait-frame:hover {
+    transform: translateY(-4px) rotate(-0.8deg);
+    box-shadow: 0 16px 34px rgba(91, 132, 200, 0.2);
+  }
+
+  .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-tagline {
+    font-size: 0.84rem;
+    font-style: italic;
+    color: var(--color-text-light);
+    margin-top: 14px;
+    line-height: 1.55;
+  }
+
+  /* ---------- Two-Column Main + Sticky Sidebar ---------- */
+  .two-column-section {
+    padding: 36px 0 64px;
+    background-color: var(--color-bg);
+  }
+
+  .two-column-container {
+    display: flex;
+    gap: 44px;
+    align-items: flex-start;
+  }
+
+  .main-column {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sidebar-column {
+    flex-shrink: 0;
+    width: 340px;
+    position: sticky;
+    top: calc(var(--nav-height) + 24px);
+  }
+
+  /* ---------- Section Headings ---------- */
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+    position: relative;
+    display: inline-block;
+  }
+
+  .section-title::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 42px;
+    height: 3.5px;
+    background: var(--color-accent);
+    border-radius: 4px;
+  }
+
+  .sub-section {
+    margin-top: 52px;
+  }
+
+  /* ---------- Publications ---------- */
+  .pub-note {
+    font-size: 0.84rem;
+    font-style: italic;
+    color: var(--color-text-light);
+    margin-bottom: 14px;
+  }
+
+  .pub-filters {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    font-size: 0.84rem;
+    color: var(--color-text-light);
+  }
+
+  .pub-filters-label {
+    font-weight: 600;
+    margin-right: 2px;
+  }
+
+  .filter-btn {
+    padding: 5px 13px;
+    border: 1.5px solid var(--color-border);
+    background: var(--color-bg);
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-text-light);
+    cursor: pointer;
+    transition: all var(--transition);
+    font-family: var(--font-body);
+  }
+
+  .filter-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+  }
+
+  .filter-btn.active {
+    background: var(--color-primary);
+    color: #ffffff;
+    border-color: var(--color-primary);
+  }
+
+  .pub-year-group {
+    margin-bottom: 26px;
+  }
+
+  .pub-year-group.hidden {
+    display: none;
+  }
+
+  .pub-year {
+    font-family: var(--font-heading);
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--color-border-light);
+  }
+
+  .pub-item {
+    display: flex;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--color-border-light);
+    align-items: center;
+    transition: opacity 0.2s ease;
+  }
+
+  .pub-item.hidden {
+    display: none;
+  }
+
+  .pub-item:last-child {
+    border-bottom: none;
+  }
+
+  .pub-thumb {
+    flex-shrink: 0;
+    width: 224px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid var(--color-border-light);
+    cursor: zoom-in;
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  }
+
+  .pub-thumb:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-md);
+  }
+
+  .pub-thumb img {
+    width: 100%;
+    aspect-ratio: 5 / 3;
+    object-fit: contain;
+    background: #ffffff;
+  }
+
+  .pub-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pub-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+  }
+
+  .pub-venue-pill {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    background: var(--color-primary-light);
+    padding: 2px 9px;
+    border-radius: 50px;
+    letter-spacing: 0.02em;
+  }
+
+  .pub-title {
+    font-family: var(--font-heading);
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 4px;
+    line-height: 1.42;
+  }
+
+  .pub-title a {
+    color: var(--color-text);
+  }
+
+  .pub-title a:hover {
+    color: var(--color-primary);
+  }
+
+  .pub-authors {
+    font-size: 0.84rem;
+    color: var(--color-text-light);
+    margin-bottom: 3px;
+    line-height: 1.5;
+  }
+
+  .pub-authors strong {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .pub-journal {
+    font-size: 0.81rem;
+    font-style: italic;
+    color: var(--color-text-muted);
+    margin-bottom: 6px;
+  }
+
+  .pub-desc {
+    font-size: 0.83rem;
+    color: var(--color-text-light);
+    line-height: 1.58;
+    margin-bottom: 8px;
+  }
+
+  .pub-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  .pub-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none !important;
+  }
+
+  .pub-link:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline !important;
+  }
+
+  .pub-link svg {
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* ---------- Timeline (Experience) ---------- */
+  .timeline {
+    position: relative;
+    padding-left: 30px;
+    margin-top: 8px;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--color-border);
+    border-radius: 2px;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 24px;
+  }
+
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .timeline-marker {
+    position: absolute;
+    left: -30px;
+    top: 5px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color-bg);
+    border: 3px solid var(--color-primary);
+    z-index: 1;
+  }
+
+  .timeline-marker.current {
+    background: var(--color-primary);
+    box-shadow: 0 0 0 4px var(--color-primary-light);
+  }
+
+  .timeline-date {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 2px;
+    display: block;
+  }
+
+  .timeline-content h4 {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 2px;
+  }
+
+  .timeline-where {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-light);
+    margin-bottom: 5px;
+  }
+
+  .timeline-desc {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    line-height: 1.62;
+  }
+
+  /* ---------- Toolbox / Card Grid (inspired by Black Sun Friends Cards) ---------- */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .soft-card {
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: var(--color-bg-card);
+    border: 1.5px solid var(--color-border-light);
+    transition: all var(--transition);
+  }
+
+  .soft-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 14px rgba(91, 132, 200, 0.11);
+    transform: translateY(-2px);
+  }
+
+  .soft-card-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .soft-card-desc {
+    color: var(--color-text-light);
+    font-size: 0.83rem;
+    line-height: 1.6;
+  }
+
+  /* ---------- Sticky Sidebar ---------- */
+  .sidebar-block {
+    margin-bottom: 28px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .sidebar-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .sidebar-title {
+    font-family: var(--font-heading);
+    font-size: 1.24rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 2.5px solid var(--color-accent);
+    display: inline-block;
+  }
+
+  .sidebar-news-item {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-border-light);
+    font-size: 0.83rem;
+    line-height: 1.55;
+  }
+
+  .sidebar-news-item:last-child {
+    border-bottom: none;
+  }
+
+  .sidebar-news-date {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-right: 6px;
+    white-space: nowrap;
+  }
+
+  .sidebar-edu-item {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .sidebar-edu-item:last-of-type {
+    border-bottom: none;
+  }
+
+  .sidebar-edu-school {
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .sidebar-edu-deg {
+    font-size: 0.81rem;
+    color: var(--color-text-light);
+    line-height: 1.48;
+  }
+
+  .sidebar-edu-year {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .test-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .test-pill {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--color-text-light);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: 50px;
+    padding: 3px 10px;
+  }
+
+  .sidebar-awards-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .sidebar-awards-list li {
+    padding: 6px 0;
+    font-size: 0.83rem;
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-border-light);
+    line-height: 1.5;
+  }
+
+  .sidebar-awards-list li:last-child {
+    border-bottom: none;
+  }
+
+  .sidebar-award-year {
+    display: inline-block;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-right: 6px;
+    min-width: 36px;
+  }
+
+  .sidebar-fun-text {
+    font-size: 0.83rem;
+    color: var(--color-text-light);
+    line-height: 1.62;
+  }
+
+  /* ---------- Sub-page Header ---------- */
+  .subpage-wrap {
+    padding-top: calc(var(--nav-height) + 32px);
+    padding-bottom: 72px;
+    min-height: calc(100vh - 110px);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-light);
+    text-decoration: none !important;
+    margin-bottom: 20px;
+    transition: color var(--transition);
+  }
+
+  .back-link:hover {
+    color: var(--color-primary);
+  }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(20, 26, 38, 0.84);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .lightbox-overlay.open {
+    display: flex;
+    animation: fadeUp 0.2s ease;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 26px;
+    background: rgba(255, 255, 255, 0.14);
+    border: none;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.35rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+  }
+
+  .lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .lightbox-img {
+    max-width: min(860px, 92vw);
+    max-height: 76vh;
+    border-radius: var(--radius-lg);
+    background: #ffffff;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    object-fit: contain;
+  }
+
+  .lightbox-caption {
+    margin-top: 14px;
+    color: rgba(255, 255, 255, 0.92);
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    max-width: 720px;
+  }
+
+  /* ---------- Footer & Back to Top ---------- */
+  .footer {
+    padding: 30px 0;
+    background: var(--color-bg-alt);
+    border-top: 1px solid var(--color-border-light);
+    text-align: center;
+  }
+
+  .footer p {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    margin-bottom: 4px;
+  }
+
+  .footer a {
+    color: var(--color-text-light);
+  }
+
+  .footer a:hover {
+    color: var(--color-primary);
+  }
+
+  .back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: all var(--transition);
+    box-shadow: var(--shadow-md);
+    z-index: 999;
+  }
+
+  .back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .back-to-top:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .two-column-container {
+      flex-direction: column;
+    }
+    .sidebar-column {
+      width: 100%;
+      position: static;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--color-border-light);
+    }
+    .sidebar-block {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
     }
   }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0; background:var(--bg); color:var(--fg);
-    font-family:var(--sans); font-size:16px; line-height:1.62;
-    -webkit-font-smoothing:antialiased;
+
+  @media (max-width: 768px) {
+    :root {
+      --nav-height: 56px;
+    }
+    .nav-toggle {
+      display: flex;
+    }
+    .nav-links {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      flex-direction: column;
+      align-items: stretch;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--color-border-light);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-110%);
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition);
+    }
+    .nav-links.open {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+    .nav-links a {
+      text-align: center;
+      padding: 10px 14px;
+    }
+    .hero-content {
+      flex-direction: column-reverse;
+      gap: 24px;
+      align-items: center;
+      text-align: center;
+    }
+    .hero-portrait {
+      width: 220px;
+    }
+    .portrait-frame {
+      width: 210px;
+      height: 210px;
+    }
+    .hero-name {
+      font-size: 2.05rem;
+    }
+    .hero-bio {
+      text-align: left;
+    }
+    .hero-links {
+      justify-content: center;
+    }
+    .sidebar-column {
+      grid-template-columns: 1fr;
+    }
+    .cards-grid {
+      grid-template-columns: 1fr;
+    }
   }
-  .wrap{max-width:760px; margin:0 auto; padding:64px 20px 72px}
-  a{color:var(--accent); text-decoration:none; border-bottom:1px solid transparent; transition:border-color .15s}
-  a:hover{border-bottom-color:currentColor}
 
-  /* ---------- header ---------- */
-  header{display:flex; gap:22px; align-items:center; margin-bottom:26px}
-  .avatar{width:82px; height:82px; border-radius:50%; flex:0 0 auto; object-fit:cover;
-          border:1px solid var(--line); background:var(--chip-bg)}
-  h1{font-family:var(--serif); font-size:34px; line-height:1.15; margin:0 0 4px; letter-spacing:-.2px}
-  .role{color:var(--muted); font-size:15px; margin:0}
-  .links{display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 0}
-  .links a{
-    font-size:13.5px; padding:5px 12px; border-radius:999px;
-    background:var(--chip-bg); color:var(--fg); border:1px solid var(--line);
-  }
-  .links a:hover{border-color:var(--accent); color:var(--accent)}
-
-  .lede{font-size:16.5px; color:var(--fg); margin:24px 0 0}
-  .lede .dim{color:var(--muted)}
-
-  /* ---------- sections ---------- */
-  section{margin-top:46px}
-  h2{
-    font-family:var(--sans); font-size:12px; font-weight:650; letter-spacing:.14em;
-    text-transform:uppercase; color:var(--faint); margin:0 0 4px;
-  }
-  .rule{height:1px; background:var(--line); margin-bottom:18px}
-
-  /* ---------- publications ---------- */
-  .pub{display:grid; grid-template-columns:78px 1fr; gap:18px; padding:14px 0; border-bottom:1px solid var(--line)}
-  .pub:last-child{border-bottom:none}
-  .venue{
-    font-size:11.5px; font-weight:650; letter-spacing:.03em; color:var(--accent);
-    background:var(--chip-bg); border:1px solid var(--line); border-radius:5px;
-    padding:3px 0; text-align:center; height:fit-content; margin-top:3px;
-  }
-  .pub h3{font-size:16px; font-weight:620; margin:0 0 3px; line-height:1.4}
-  .authors{font-size:14px; color:var(--muted); margin:0 0 5px}
-  .authors b{color:var(--fg); font-weight:620}
-  .desc{font-size:14.5px; color:var(--muted); margin:0}
-  .meta{font-size:13px; margin-top:6px; color:var(--faint)}
-  .meta a{margin-right:12px}
-
-  /* ---------- timeline rows ---------- */
-  .row{display:grid; grid-template-columns:1fr auto; gap:6px 18px; padding:13px 0; border-bottom:1px solid var(--line)}
-  .row:last-child{border-bottom:none}
-  .row .what{font-size:15.5px; font-weight:620; margin:0}
-  .row .where{font-size:14px; color:var(--muted); margin:2px 0 0}
-  .row .when{font-size:13px; color:var(--faint); white-space:nowrap; text-align:right; padding-top:3px}
-  .row .note{grid-column:1/-1; font-size:14.5px; color:var(--muted); margin:6px 0 0}
-
-  ul.plain{list-style:none; padding:0; margin:0}
-  ul.plain li{padding:8px 0; border-bottom:1px solid var(--line); font-size:15px}
-  ul.plain li:last-child{border-bottom:none}
-  ul.plain b{font-weight:620}
-  ul.plain .when{color:var(--faint); font-size:13px}
-
-  .tests{font-size:13.5px; color:var(--faint); margin:14px 0 0}
-  .tests b{color:var(--muted); font-weight:620}
-  .tests .sep{padding:0 8px; opacity:.55}
-
-  .skills{display:grid; grid-template-columns:150px 1fr; gap:10px 18px; font-size:14.5px}
-  .skills dt{color:var(--faint); font-size:13px; letter-spacing:.02em; padding-top:1px}
-  .skills dd{margin:0; color:var(--fg)}
-
-  footer{margin-top:54px; padding-top:18px; border-top:1px solid var(--line);
-         font-size:13px; color:var(--faint); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
-  footer a{color:var(--faint)}
-
-  @media (max-width:560px){
-    .wrap{padding:40px 18px 56px}
-    header{gap:16px}
-    .avatar{width:64px; height:64px}
-    h1{font-size:28px}
-    .pub{grid-template-columns:1fr; gap:6px}
-    .venue{justify-self:start; padding:3px 10px; margin:0 0 2px}
-    .skills{grid-template-columns:1fr; gap:2px 0}
-    .skills dd{margin-bottom:10px}
-    .row .when{text-align:left; grid-column:1/-1; padding-top:0}
+  @media (max-width: 560px) {
+    .pub-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .pub-thumb {
+      width: 100%;
+    }
+    .container, .nav-container {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    .section-title {
+      font-size: 1.55rem;
+    }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-<header>
-  <img class="avatar" src="https://avatars.githubusercontent.com/u/48359461?v=4" alt="" loading="lazy">
-  <div>
-    <h1>Sizhe Cheng</h1>
-    <p class="role">M.Eng. by Research, College of Computing and Data Science<br>Nanyang Technological University, Singapore</p>
+<!-- ===================== TOP PILL NAVIGATION ===================== -->
+<nav class="top-nav" id="topNav">
+  <div class="nav-container">
+    <a class="nav-logo" href="#/" data-route="home">Sizhe Cheng</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#/" data-route="home" class="active">About</a></li>
+      <li><a href="#/publications" data-route="publications">Publications</a></li>
+      <li><a href="#/experience" data-route="experience">Experience</a></li>
+      <li><a href="./Sizhe_Cheng_CV.pdf" target="_blank" rel="noopener" class="nav-pill-soft">CV</a></li>
+    </ul>
   </div>
-</header>
-
-<nav class="links">
-  <a href="mailto:sizhe003@e.ntu.edu.sg">sizhe003@e.ntu.edu.sg</a>
-  <a href="./Sizhe_Cheng_CV.pdf">CV (PDF)</a>
-  <a href="https://scholar.google.com/citations?user=nHgzhRkAAAAJ&amp;hl=en">Google Scholar</a>
-  <a href="https://github.com/Sparky579">GitHub</a>
-  <a href="./bait/">BAIT · CHI '26</a>
 </nav>
 
-<p class="lede">
-  I work on <b>human-computer interaction and visual analytics for large language models</b>.
-  <span class="dim">I build interactive systems that make retrieval-augmented generation, LLM-driven program evolution,
-  and mobile data visualization interpretable, steerable, and actually deployable.</span>
-</p>
+<!-- ===================== HOME VIEW (#/) ===================== -->
+<main id="view-home" class="page-view active">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1 class="hero-name">Sizhe Cheng</h1>
+          <div class="hero-subtitle">M.Eng. by Research · Nanyang Technological University, Singapore</div>
 
-<section id="publications">
-  <h2>Publications</h2><div class="rule"></div>
+          <div class="hero-bio">
+            <p>
+              I am currently pursuing an M.Eng. by Research in Computer Science at the
+              <a href="https://www.ntu.edu.sg/computing" target="_blank" rel="noopener">College of Computing and Data Science, NTU</a>,
+              advised by <a href="https://yong-wang.org/" target="_blank" rel="noopener">Prof. Yong Wang</a>, focusing on
+              <strong>Human-Computer Interaction</strong> and <strong>Visual Analytics for Large Language Models</strong>.
+            </p>
+            <p>
+              I received my B.Eng. in Computer Science and Technology from
+              <a href="https://www.sustech.edu.cn/en/" target="_blank" rel="noopener">Southern University of Science and Technology (SUSTech)</a>,
+              where I worked in the Visual Analytics Group advised by Prof. Yuxin Ma. Previously, I was a research assistant at the
+              State Key Laboratory of CAD&amp;CG, <a href="https://www.zju.edu.cn/english/" target="_blank" rel="noopener">Zhejiang University</a>,
+              advised by Prof. Minfeng Zhu and Prof. Wei Chen.
+            </p>
 
-  <article class="pub" id="bait">
-    <div class="venue">CHI '26</div>
-    <div>
-      <h3><a href="./bait/">BAIT: Visual-illusion-inspired Privacy Preservation for Mobile Data Visualization</a></h3>
-      <p class="authors"><b>Sizhe Cheng</b><sup>*</sup>, Songheng Zhang<sup>*</sup>, Dong Ma, Yong Wang<br>
-        <small>* Equal contribution.</small></p>
-      <p class="desc">A visual-illusion-inspired approach to protecting mobile visualizations from shoulder surfing.
-        BAIT overlays an optimized decoy chart: the owner can read the original visualization up close, while a
-        distant observer perceives misleading patterns. A model of human perception across viewing distances guides
-        the decoy design. Evaluated in a controlled study with 32 participants and a real-world study with 12 participants.</p>
-      <p class="meta">
-        <a href="./bait/">Project page &amp; videos</a>
-        <a href="./bait/assets/bait-paper.pdf">Paper (PDF)</a>
-        <a href="https://github.com/Sparky579/BAIT">Code</a>
-        <a href="https://doi.org/10.1145/3772318.3791259">DOI</a>
-        <a href="https://arxiv.org/abs/2601.18497">arXiv</a>
-      </p>
+            <div class="expandable-content" id="bioMoreContent">
+              <p>
+                I build interactive systems that make <strong>retrieval-augmented generation</strong>,
+                <strong>LLM-driven program evolution</strong>, and <strong>mobile data visualization</strong>
+                interpretable, steerable, and actually deployable. Currently, I am also developing an interactive
+                AI-assisted visualization tool to support student learning.
+              </p>
+              <p>
+                Across my research, I combine perception modeling and optimization, multi-agent LLM pipelines,
+                and full-stack visual analytics interfaces (Vue.js &amp; D3.js), validated through formative interviews
+                and controlled lab &amp; real-world user studies.
+              </p>
+            </div>
+            <button class="more-btn" id="bioMoreBtn" type="button" aria-expanded="false">More &gt;</button>
+          </div>
+
+          <div class="hero-links">
+            <a class="hero-icon-btn" href="mailto:sizhe003@e.ntu.edu.sg" data-tooltip="Email: sizhe003@e.ntu.edu.sg" aria-label="Email">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </a>
+            <a class="hero-icon-btn" href="https://scholar.google.com/citations?user=nHgzhRkAAAAJ&amp;hl=en" target="_blank" rel="noopener" data-tooltip="Google Scholar" aria-label="Google Scholar">
+              <svg viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+            </a>
+            <a class="hero-icon-btn" href="https://github.com/Sparky579" target="_blank" rel="noopener" data-tooltip="GitHub" aria-label="GitHub">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </a>
+            <a class="hero-icon-btn" href="./Sizhe_Cheng_CV.pdf" target="_blank" rel="noopener" data-tooltip="Curriculum Vitae (PDF)" aria-label="CV PDF">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-portrait">
+          <div class="portrait-frame">
+            <img src="./assets/avatar-cartoon.jpg" alt="Sizhe Cheng cartoon cat avatar">
+          </div>
+          <p class="hero-tagline">
+            Making AI more interpretable and controllable<br>
+            through visual interfaces for human–AI collaboration.
+          </p>
+        </div>
+      </div>
     </div>
-  </article>
+  </section>
 
-  <article class="pub">
-    <div class="venue">UIST '25</div>
-    <div>
-      <h3>RAGTrace: Understanding and Refining Retrieval-Generation Dynamics in Retrieval-Augmented Generation</h3>
-      <p class="authors"><b>Sizhe Cheng</b>, Jiaping Li, Huanchen Wang, Yuxin Ma</p>
-      <p class="desc">An interactive evaluation system that opens the RAG black box: multi-level analysis from aggregate
-        performance down to per-chunk retrieval relevance, generation fidelity, and cross-component interaction. Users trace
-        knowledge provenance, localize failure cases, and iterate on retrieval strategy in place.</p>
-      <p class="meta"><a href="https://doi.org/10.1145/3746059.3747741">DOI</a><a href="https://arxiv.org/abs/2508.06056">arXiv</a></p>
+  <!-- Two-Column Lower Section -->
+  <section class="two-column-section">
+    <div class="container">
+      <div class="two-column-container">
+        <!-- Main Column -->
+        <div class="main-column">
+          <div class="publications-content">
+            <h2 class="section-title">Selected Publications</h2>
+            <p class="pub-note">* equal contribution</p>
+            <div class="pub-filters" id="homePubFilters">
+              <span class="pub-filters-label">Keywords:</span>
+              <button class="filter-btn active" data-filter="all" type="button">All</button>
+              <button class="filter-btn" data-filter="visual-analytics" type="button">Visual Analytics</button>
+              <button class="filter-btn" data-filter="llm-rag" type="button">LLM &amp; RAG</button>
+              <button class="filter-btn" data-filter="mobile-vis" type="button">Mobile Visualization</button>
+              <button class="filter-btn" data-filter="multi-agent" type="button">Multi-Agent</button>
+              <button class="filter-btn" data-filter="privacy" type="button">Privacy &amp; Security</button>
+            </div>
+            <div id="homePubList"></div>
+          </div>
+
+          <div class="sub-section">
+            <h2 class="section-title">Research Experience</h2>
+            <div class="timeline">
+              <div class="timeline-item">
+                <span class="timeline-marker current"></span>
+                <span class="timeline-date">Sep 2025 – Present</span>
+                <div class="timeline-content">
+                  <h4>Graduate Researcher</h4>
+                  <p class="timeline-where">College of Computing and Data Science, NTU · Advisor: Prof. Yong Wang</p>
+                  <p class="timeline-desc">Lead author on mobile-visualization privacy (BAIT); co-developer on LLM multi-agent systems for visualization adaptation (Proteus) and interactive program evolution (EvoMaestro). Currently building an interactive AI-assisted visualization tool for student learning.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-marker"></span>
+                <span class="timeline-date">Sep 2023 – Jun 2025</span>
+                <div class="timeline-content">
+                  <h4>Undergraduate Researcher</h4>
+                  <p class="timeline-where">Visual Analytics Group, SUSTech · Advisor: Prof. Yuxin Ma</p>
+                  <p class="timeline-desc">Designed and built RAGTrace end to end, from formative interviews through expert evaluation: evaluation metrics, retrieval/generation instrumentation, backend services, and the coordinated multi-view D3 interface.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-marker"></span>
+                <span class="timeline-date">Jan – Sep 2024</span>
+                <div class="timeline-content">
+                  <h4>Research Assistant</h4>
+                  <p class="timeline-where">State Key Laboratory of CAD&amp;CG, Zhejiang University · Advisors: Prof. Minfeng Zhu, Prof. Wei Chen</p>
+                  <p class="timeline-desc">Built interactive tooling for inspecting and improving RAG systems (D3.js knowledge-graph views and backend query service, published as KLMVis); studied VLM fine-tuning and data pruning/condensation.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-section">
+            <h2 class="section-title">Toolbox</h2>
+            <div class="cards-grid">
+              <div class="soft-card">
+                <div class="soft-card-title">💻 Languages</div>
+                <p class="soft-card-desc">C, C++, Java, Python, SQL, JavaScript, HTML/CSS</p>
+              </div>
+              <div class="soft-card">
+                <div class="soft-card-title">🎨 Frameworks &amp; Tools</div>
+                <p class="soft-card-desc">Vue.js, D3.js, Spring Boot, PyTorch, TensorFlow, Figma, LaTeX, Git, Linux, Android Studio</p>
+              </div>
+              <div class="soft-card">
+                <div class="soft-card-title">🤖 LLM Engineering</div>
+                <p class="soft-card-desc">RAG pipeline design &amp; evaluation, multi-agent systems, prompt design, fine-tuning of (vision-)language models, data pruning &amp; condensation</p>
+              </div>
+              <div class="soft-card">
+                <div class="soft-card-title">🔬 Research Methods</div>
+                <p class="soft-card-desc">Interactive system design, formative &amp; expert interviews, controlled lab and real-world field user studies, quantitative analysis</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Right Sidebar -->
+        <aside class="sidebar-column">
+          <div class="sidebar-block">
+            <h3 class="sidebar-title">Latest News</h3>
+            <div class="sidebar-news-list">
+              <div class="sidebar-news-item">
+                <span class="sidebar-news-date">2026</span>
+                <strong>BAIT</strong> accepted to <strong>ACM CHI 2026</strong>! Explore the <a href="./bait/">project page &amp; videos</a>.
+              </div>
+              <div class="sidebar-news-item">
+                <span class="sidebar-news-date">2026</span>
+                <strong>EvoMaestro</strong> accepted to <strong>ACM UIST 2026</strong> &amp; <strong>Proteus</strong> accepted to <strong>ACM DIS 2026</strong>!
+              </div>
+              <div class="sidebar-news-item">
+                <span class="sidebar-news-date">2026</span>
+                Our survey on <strong>Human-in-the-Loop Fuzz Testing</strong> is accepted to <strong>ACM TOSEM 2026</strong>!
+              </div>
+              <div class="expandable-content" id="newsMoreContent">
+                <div class="sidebar-news-item">
+                  <span class="sidebar-news-date">2025 Sep</span>
+                  Started M.Eng. by Research at <strong>NTU Singapore</strong> with Prof. Yong Wang!
+                </div>
+                <div class="sidebar-news-item">
+                  <span class="sidebar-news-date">2025</span>
+                  <strong>RAGTrace</strong> accepted to <strong>ACM UIST 2025</strong>!
+                </div>
+                <div class="sidebar-news-item">
+                  <span class="sidebar-news-date">2025 Jun</span>
+                  Graduated from <strong>SUSTech</strong> as an <strong>Outstanding Graduate</strong>!
+                </div>
+                <div class="sidebar-news-item">
+                  <span class="sidebar-news-date">2024</span>
+                  <strong>KLMVis</strong> published at <strong>CAD/Graphics 2024</strong>!
+                </div>
+              </div>
+            </div>
+            <button class="more-btn" id="newsMoreBtn" type="button" aria-expanded="false">More &gt;</button>
+          </div>
+
+          <div class="sidebar-block">
+            <h3 class="sidebar-title">Education</h3>
+            <div class="sidebar-edu-item">
+              <div class="sidebar-edu-year">2025 – Present</div>
+              <div class="sidebar-edu-school">Nanyang Technological University</div>
+              <div class="sidebar-edu-deg">M.Eng. by Research, Computer Science</div>
+            </div>
+            <div class="sidebar-edu-item">
+              <div class="sidebar-edu-year">2021 – 2025</div>
+              <div class="sidebar-edu-school">Southern University of Science and Technology</div>
+              <div class="sidebar-edu-deg">B.Eng. in Computer Science and Technology · GPA 3.76/4.0</div>
+            </div>
+            <div class="test-pills">
+              <span class="test-pill">TOEFL 106 (R28/L30/S20/W28)</span>
+              <span class="test-pill">GRE 323 (V155/Q168/AW3.0)</span>
+            </div>
+          </div>
+
+          <div class="sidebar-block">
+            <h3 class="sidebar-title">Awards &amp; Honors</h3>
+            <ul class="sidebar-awards-list">
+              <li><span class="sidebar-award-year">2025</span>Outstanding Graduate, SUSTech</li>
+              <li><span class="sidebar-award-year">2022</span><strong>Silver Medal</strong>, ICPC Asia Hangzhou Regional Contest (Team Leader)</li>
+              <li><span class="sidebar-award-year">2022</span><strong>Silver Medal</strong>, ICPC Asia Hefei Regional Contest (Team Leader)</li>
+            </ul>
+          </div>
+
+          <div class="sidebar-block">
+            <h3 class="sidebar-title">Little Corner</h3>
+            <p class="sidebar-fun-text">
+              Want to see visual illusions in action? Try the <a href="./bait/">BAIT interactive showcase</a> ✨.
+              You can also browse my earlier web experiments and mini-games in the <a href="./legacy.html">older pages archive</a> 🎮!
+            </p>
+          </div>
+        </aside>
+      </div>
     </div>
-  </article>
+  </section>
+</main>
 
-  <article class="pub">
-    <div class="venue">UIST '26</div>
+<!-- ===================== PUBLICATIONS VIEW (#/publications) ===================== -->
+<main id="view-publications" class="page-view">
+  <div class="container subpage-wrap">
+    <a class="back-link" href="#/" data-route="home">← Back to Home</a>
     <div>
-      <h3>EvoMaestro: Toward Interpretable and Steerable LLM-Driven Program Evolution</h3>
-      <p class="authors">Feng Liang, <b>Sizhe Cheng</b>, Yikai Li, Ruijie He, Xiaolin Wen, Yong Wang</p>
-      <p class="desc">Turns black-box LLM program evolution into something an expert can read and steer: an evolution
-        overview of winning and failed strategies, a radial tree of the full evolution history, and natural-language
-        code explanation, plus merging complementary solutions and steering by prompt.</p>
+      <h2 class="section-title">Publications</h2>
+      <p class="pub-note">* equal contribution · Click any figure to zoom in</p>
+      <div class="pub-filters" id="pagePubFilters">
+        <span class="pub-filters-label">Keywords:</span>
+        <button class="filter-btn active" data-filter="all" type="button">All</button>
+        <button class="filter-btn" data-filter="visual-analytics" type="button">Visual Analytics</button>
+        <button class="filter-btn" data-filter="llm-rag" type="button">LLM &amp; RAG</button>
+        <button class="filter-btn" data-filter="mobile-vis" type="button">Mobile Visualization</button>
+        <button class="filter-btn" data-filter="multi-agent" type="button">Multi-Agent</button>
+        <button class="filter-btn" data-filter="privacy" type="button">Privacy &amp; Security</button>
+      </div>
+      <div id="pagePubList"></div>
     </div>
-  </article>
-
-  <article class="pub">
-    <div class="venue">DIS '26</div>
-    <div>
-      <h3>Proteus: Shapeshifting Desktop Visualizations for Mobile via Multi-level Intelligent Adaptation</h3>
-      <p class="authors">Can Liu, <b>Sizhe Cheng</b>, Feng Liang, Zhibang Jiang, Lingru Huang, Kavinda Athapaththu, Yong Wang</p>
-      <p class="desc">An LLM-driven multi-agent system that parses live desktop charts and re-authors them for mobile
-        across a three-level design space: global topology, reference frame, and visual elements.</p>
-      <p class="meta"><a href="https://doi.org/10.1145/3800645.3813097">DOI</a><a href="https://arxiv.org/abs/2604.23299">arXiv</a></p>
-    </div>
-  </article>
-
-  <article class="pub">
-    <div class="venue">TOSEM '26</div>
-    <div>
-      <h3>Human in the Loop for Fuzz Testing: Literature Review and the Road Ahead</h3>
-      <p class="authors">Jiongchi Yu, Xiaolin Wen, <b>Sizhe Cheng</b>, Xiaofei Xie, Qiang Hu, Yong Wang</p>
-      <p class="desc">Surveys human-in-the-loop fuzzing and lays out a research agenda across human monitoring,
-        human steering, and human–LLM collaboration.</p>
-      <p class="meta"><a href="https://arxiv.org/abs/2603.13411">arXiv</a></p>
-    </div>
-  </article>
-
-  <article class="pub">
-    <div class="venue">CADCG '24</div>
-    <div>
-      <h3>KLMVis: Knowledge Graph-Based Retrieval Augmented Language Model Visual Analysis System</h3>
-      <p class="authors">Jian Shen, Minfeng Zhu, Yuxin Ma, <b>Sizhe Cheng</b>, Zhizhang Chen, Wei Chen</p>
-      <p class="desc">Knowledge-graph views and a backend query service over a medical knowledge graph, for inspecting
-        retrieval-augmented language models.</p>
-    </div>
-  </article>
-</section>
-
-<section>
-  <h2>Experience</h2><div class="rule"></div>
-
-  <div class="row">
-    <div>
-      <p class="what">Graduate Researcher</p>
-      <p class="where">College of Computing and Data Science, NTU · Advisor: Prof. Yong Wang</p>
-    </div>
-    <div class="when">Sep 2025 – present</div>
-    <p class="note">Lead author on mobile-visualization privacy; co-developer on LLM multi-agent systems for
-      visualization adaptation and interactive program evolution. Perception modeling and optimization, multi-agent
-      pipelines, and the front-end visual analytics interfaces that ship with each system.</p>
   </div>
+</main>
 
-  <div class="row">
+<!-- ===================== EXPERIENCE VIEW (#/experience) ===================== -->
+<main id="view-experience" class="page-view">
+  <div class="container subpage-wrap">
+    <a class="back-link" href="#/" data-route="home">← Back to Home</a>
     <div>
-      <p class="what">Undergraduate Researcher</p>
-      <p class="where">Visual Analytics Group, SUSTech · Advisor: Prof. Yuxin Ma</p>
+      <h2 class="section-title">Research Experience</h2>
+      <div class="cards-grid" style="margin-bottom: 44px;">
+        <div class="soft-card">
+          <div class="timeline-date">Sep 2025 – Present · Singapore</div>
+          <h4 style="font-family:var(--font-heading);font-size:1.02rem;margin-bottom:4px;">Graduate Researcher · NTU</h4>
+          <p class="timeline-where">College of Computing and Data Science · Advisor: <a href="https://yong-wang.org/" target="_blank" rel="noopener">Prof. Yong Wang</a></p>
+          <p class="soft-card-desc">Lead author on mobile-visualization privacy (BAIT, CHI '26); co-developer on LLM multi-agent systems for visualization adaptation (Proteus, DIS '26) and interactive program evolution (EvoMaestro, UIST '26). Currently developing an interactive visualization tool using AI to support student learning.</p>
+        </div>
+        <div class="soft-card">
+          <div class="timeline-date">Sep 2023 – Jun 2025 · Shenzhen</div>
+          <h4 style="font-family:var(--font-heading);font-size:1.02rem;margin-bottom:4px;">Undergraduate Researcher · SUSTech</h4>
+          <p class="timeline-where">Visual Analytics Group · Advisor: Prof. Yuxin Ma</p>
+          <p class="soft-card-desc">Designed and built RAGTrace (UIST '25) end to end, from formative interviews through expert evaluation: evaluation metrics, retrieval/generation instrumentation, backend services, and the coordinated multi-view D3 interface.</p>
+        </div>
+        <div class="soft-card" style="grid-column: 1 / -1;">
+          <div class="timeline-date">Jan – Sep 2024 · Hangzhou</div>
+          <h4 style="font-family:var(--font-heading);font-size:1.02rem;margin-bottom:4px;">Research Assistant · Zhejiang University</h4>
+          <p class="timeline-where">State Key Laboratory of CAD&amp;CG · Advisors: Prof. Minfeng Zhu, Prof. Wei Chen</p>
+          <p class="soft-card-desc">Built interactive tooling for inspecting and improving RAG systems, including knowledge-graph views in D3.js and a backend query service over a medical knowledge graph (KLMVis, CADCG '24). Studied vision-language model fine-tuning and data pruning/condensation to cut training cost at fixed quality.</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Education &amp; Awards</h2>
+      <div class="cards-grid" style="margin-bottom: 44px;">
+        <div class="soft-card">
+          <div class="soft-card-title">🎓 Education</div>
+          <div class="sidebar-edu-item">
+            <div class="sidebar-edu-year">2025 – Present</div>
+            <div class="sidebar-edu-school">Nanyang Technological University (NTU)</div>
+            <div class="sidebar-edu-deg">M.Eng. by Research, Computer Science</div>
+          </div>
+          <div class="sidebar-edu-item">
+            <div class="sidebar-edu-year">2021 – 2025</div>
+            <div class="sidebar-edu-school">Southern University of Science and Technology</div>
+            <div class="sidebar-edu-deg">B.Eng. in Computer Science and Technology · GPA 3.76/4.0</div>
+          </div>
+          <div class="test-pills">
+            <span class="test-pill">TOEFL 106</span>
+            <span class="test-pill">GRE 323</span>
+          </div>
+        </div>
+        <div class="soft-card">
+          <div class="soft-card-title">🏆 Awards &amp; Honors</div>
+          <ul class="sidebar-awards-list">
+            <li><span class="sidebar-award-year">2025</span>Outstanding Graduate, SUSTech</li>
+            <li><span class="sidebar-award-year">2022</span><strong>Silver Medal</strong>, ICPC Asia Hangzhou Regional Contest (Team Leader)</li>
+            <li><span class="sidebar-award-year">2022</span><strong>Silver Medal</strong>, ICPC Asia Hefei Regional Contest (Team Leader)</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">Toolbox</h2>
+      <div class="cards-grid">
+        <div class="soft-card">
+          <div class="soft-card-title">💻 Languages</div>
+          <p class="soft-card-desc">C, C++, Java, Python, SQL, JavaScript, HTML/CSS</p>
+        </div>
+        <div class="soft-card">
+          <div class="soft-card-title">🎨 Frameworks &amp; Tools</div>
+          <p class="soft-card-desc">Vue.js, D3.js, Spring Boot, PyTorch, TensorFlow, Figma, LaTeX, Git, Linux, Android Studio</p>
+        </div>
+        <div class="soft-card">
+          <div class="soft-card-title">🤖 LLM Engineering</div>
+          <p class="soft-card-desc">RAG pipeline design &amp; evaluation, multi-agent systems, prompt design, fine-tuning of (vision-)language models, data pruning &amp; condensation</p>
+        </div>
+        <div class="soft-card">
+          <div class="soft-card-title">🔬 Research Methods</div>
+          <p class="soft-card-desc">Interactive system design, formative &amp; expert interviews, controlled lab and field user studies, quantitative analysis</p>
+        </div>
+      </div>
     </div>
-    <div class="when">Sep 2023 – Jun 2025</div>
-    <p class="note">Designed and built RAGTrace end to end, from formative interviews through expert evaluation:
-      evaluation metrics, retrieval/generation instrumentation, backend services, and the coordinated multi-view interface.</p>
   </div>
+</main>
 
-  <div class="row">
-    <div>
-      <p class="what">Research Assistant</p>
-      <p class="where">State Key Laboratory of CAD&amp;CG, Zhejiang University · Advisors: Prof. Minfeng Zhu, Prof. Wei Chen</p>
-    </div>
-    <div class="when">Jan – Sep 2024</div>
-    <p class="note">Interactive tooling for inspecting and improving RAG systems (knowledge-graph views in D3.js, backend
-      query service); vision-language model fine-tuning, and data pruning / condensation to cut training cost at fixed quality.</p>
+<!-- ===================== LIGHTBOX ===================== -->
+<div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Illustration preview">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">×</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- ===================== FOOTER & BACK TO TOP ===================== -->
+<footer class="footer">
+  <div class="container">
+    <p>© 2025 – <span id="yearSpan">2026</span> Sizhe Cheng. All rights reserved. · <a href="./legacy.html">Older pages</a></p>
+    <p style="font-size: 0.76rem;">Cartoon editorial layout inspired by <a href="https://blackthompson.github.io/#/" target="_blank" rel="noopener">Black Sun</a>.</p>
   </div>
-</section>
-
-<section>
-  <h2>Education</h2><div class="rule"></div>
-  <div class="row">
-    <div>
-      <p class="what">Nanyang Technological University</p>
-      <p class="where">M.Eng. by Research, Computer Science</p>
-    </div>
-    <div class="when">2025 – present</div>
-  </div>
-  <div class="row">
-    <div>
-      <p class="what">Southern University of Science and Technology</p>
-      <p class="where">B.Eng. in Computer Science and Technology · GPA 3.76/4.0</p>
-    </div>
-    <div class="when">2021 – 2025</div>
-  </div>
-  <p class="tests"><b>TOEFL</b> 106 (R28 / L30 / S20 / W28)<span class="sep">·</span><b>GRE</b> 323 (V155 / Q168 / AW 3.0)</p>
-</section>
-
-<section>
-  <h2>Awards</h2><div class="rule"></div>
-  <ul class="plain">
-    <li><b>Silver Medal</b>, ICPC Asia Hangzhou Regional Contest, team leader <span class="when">2022</span></li>
-    <li><b>Silver Medal</b>, ICPC Asia Hefei Regional Contest, team leader <span class="when">2022</span></li>
-    <li><b>Outstanding Graduate</b>, SUSTech <span class="when">2025</span></li>
-  </ul>
-</section>
-
-<section>
-  <h2>Toolbox</h2><div class="rule"></div>
-  <dl class="skills">
-    <dt>Languages</dt><dd>C, C++, Java, Python, SQL, JavaScript, HTML/CSS</dd>
-    <dt>Frameworks</dt><dd>Vue.js, D3.js, Spring Boot, PyTorch, TensorFlow, Figma, LaTeX, Git, Linux</dd>
-    <dt>LLM engineering</dt><dd>RAG pipeline design and evaluation, multi-agent systems, prompt design, fine-tuning of (vision-)language models, data pruning &amp; condensation</dd>
-    <dt>Research methods</dt><dd>Interactive system design, formative &amp; expert interviews, controlled lab and field user studies</dd>
-  </dl>
-</section>
-
-<footer>
-  <span>© <span id="y">2026</span> Sizhe Cheng</span>
-  <span><a href="./legacy.html">older pages</a></span>
 </footer>
 
-<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
-</div>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="18 15 12 9 6 15"></polyline>
+  </svg>
+</button>
+
+<script>
+  const PUBLICATIONS = [
+    {
+      year: 2026,
+      id: "bait",
+      venueShort: "ACM CHI '26",
+      venueFull: "Proceedings of the ACM CHI Conference on Human Factors in Computing Systems (CHI '26).",
+      title: "BAIT: Visual-illusion-inspired Privacy Preservation for Mobile Data Visualization",
+      titleHref: "./bait/",
+      authorsHtml: "<strong>Sizhe Cheng</strong>*, Songheng Zhang*, Dong Ma, Yong Wang",
+      desc: "Overlays an optimized decoy chart over a mobile visualization so the owner reads the true chart up close while distant shoulder surfers perceive misleading patterns, guided by a perceptual model and validated in 32-person lab and 12-person field studies.",
+      thumb: "./assets/pub-bait.jpg",
+      tags: ["mobile-vis", "privacy", "visual-analytics"],
+      links: [
+        { label: "Project & Videos", href: "./bait/", icon: "play" },
+        { label: "Paper (PDF)", href: "./bait/assets/bait-paper.pdf", icon: "doc" },
+        { label: "Code", href: "https://github.com/Sparky579/BAIT", icon: "code" },
+        { label: "DOI", href: "https://doi.org/10.1145/3772318.3791259", icon: "link" },
+        { label: "arXiv", href: "https://arxiv.org/abs/2601.18497", icon: "link" }
+      ]
+    },
+    {
+      year: 2026,
+      id: "evomaestro",
+      venueShort: "ACM UIST '26",
+      venueFull: "Proceedings of the ACM Symposium on User Interface Software and Technology (UIST '26).",
+      title: "EvoMaestro: Toward Interpretable and Steerable LLM-Driven Program Evolution",
+      authorsHtml: "Feng Liang, <strong>Sizhe Cheng</strong>, Yikai Li, Ruijie He, Xiaolin Wen, Yong Wang",
+      desc: "Turns black-box LLM program evolution into an interpretable, steerable workflow with an evolution overview of winning and failed strategies, a radial tree of the full evolution history, natural-language code explanations, solution merging, and prompt steering.",
+      thumb: "./assets/pub-evomaestro.jpg",
+      tags: ["visual-analytics", "llm-rag", "multi-agent"],
+      links: []
+    },
+    {
+      year: 2026,
+      id: "proteus",
+      venueShort: "ACM DIS '26",
+      venueFull: "Proceedings of the ACM Designing Interactive Systems Conference (DIS '26).",
+      title: "Proteus: Shapeshifting Desktop Visualizations for Mobile via Multi-level Intelligent Adaptation",
+      authorsHtml: "Can Liu, <strong>Sizhe Cheng</strong>, Feng Liang, Zhibang Jiang, Lingru Huang, Kavinda Athapaththu, Yong Wang",
+      desc: "An LLM-driven multi-agent system that parses live desktop charts and re-authors them for mobile across a three-level design space: global topology, reference frame, and visual elements.",
+      thumb: "./assets/pub-proteus.jpg",
+      tags: ["mobile-vis", "multi-agent", "visual-analytics"],
+      links: [
+        { label: "DOI", href: "https://doi.org/10.1145/3800645.3813097", icon: "link" },
+        { label: "arXiv", href: "https://arxiv.org/abs/2604.23299", icon: "link" }
+      ]
+    },
+    {
+      year: 2026,
+      id: "fuzz",
+      venueShort: "ACM TOSEM '26",
+      venueFull: "ACM Transactions on Software Engineering and Methodology (TOSEM '26).",
+      title: "Human in the Loop for Fuzz Testing: Literature Review and the Road Ahead",
+      authorsHtml: "Jiongchi Yu, Xiaolin Wen, <strong>Sizhe Cheng</strong>, Xiaofei Xie, Qiang Hu, Yong Wang",
+      desc: "Surveys human-in-the-loop fuzzing and lays out a research agenda across human monitoring, human steering, and human–LLM collaboration for interpretable vulnerability discovery.",
+      thumb: "./assets/pub-fuzz.jpg",
+      tags: ["privacy", "llm-rag", "visual-analytics"],
+      links: [
+        { label: "arXiv", href: "https://arxiv.org/abs/2603.13411", icon: "link" }
+      ]
+    },
+    {
+      year: 2025,
+      id: "ragtrace",
+      venueShort: "ACM UIST '25",
+      venueFull: "Proceedings of the ACM Symposium on User Interface Software and Technology (UIST '25).",
+      title: "RAGTrace: Understanding and Refining Retrieval-Generation Dynamics in Retrieval-Augmented Generation",
+      authorsHtml: "<strong>Sizhe Cheng</strong>, Jiaping Li, Huanchen Wang, Yuxin Ma",
+      desc: "An interactive evaluation system opening the RAG black box: multi-level analysis from aggregate performance down to per-chunk retrieval relevance, generation fidelity, and cross-component dynamics so users trace provenance and iterate in place.",
+      thumb: "./assets/pub-ragtrace.jpg",
+      tags: ["llm-rag", "visual-analytics"],
+      links: [
+        { label: "DOI", href: "https://doi.org/10.1145/3746059.3747741", icon: "link" },
+        { label: "arXiv", href: "https://arxiv.org/abs/2508.06056", icon: "link" }
+      ]
+    },
+    {
+      year: 2024,
+      id: "klmvis",
+      venueShort: "CAD/Graphics '24",
+      venueFull: "Journal of Computer-Aided Design & Computer Graphics / CADCG '24.",
+      title: "KLMVis: Knowledge Graph-Based Retrieval Augmented Language Model Visual Analysis System",
+      authorsHtml: "Jian Shen, Minfeng Zhu, Yuxin Ma, <strong>Sizhe Cheng</strong>, Zhizhang Chen, Wei Chen",
+      desc: "Interactive knowledge-graph views in D3.js and a backend query service over a medical knowledge graph for inspecting and improving retrieval-augmented language models.",
+      thumb: "./assets/pub-klmvis.jpg",
+      tags: ["llm-rag", "visual-analytics"],
+      links: []
+    }
+  ];
+
+  const ICONS = {
+    link: '<svg viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>',
+    doc: '<svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>',
+    code: '<svg viewBox="0 0 24 24"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>'
+  };
+
+  function renderPublications(containerId, activeFilter = "all") {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const years = [...new Set(PUBLICATIONS.map(p => p.year))].sort((a, b) => b - a);
+    let html = "";
+    years.forEach(year => {
+      const items = PUBLICATIONS.filter(p => p.year === year && (activeFilter === "all" || p.tags.includes(activeFilter)));
+      if (!items.length) return;
+      html += `<div class="pub-year-group"><h3 class="pub-year">${year}</h3>`;
+      items.forEach(p => {
+        const titleEl = p.titleHref
+          ? `<a href="${p.titleHref}">${p.title}</a>`
+          : p.title;
+        const linksHtml = p.links.length
+          ? `<div class="pub-links">${p.links.map(l => {
+              const isExt = l.href.startsWith("http");
+              const attrs = isExt ? ' target="_blank" rel="noopener"' : '';
+              return `<a class="pub-link" href="${l.href}"${attrs}>${ICONS[l.icon] || ICONS.link}<span>${l.label}</span></a>`;
+            }).join("")}</div>`
+          : "";
+        html += `
+          <article class="pub-item" id="${containerId === 'homePubList' ? p.id : ''}">
+            <div class="pub-thumb" data-lightbox-src="${p.thumb}" data-lightbox-caption="${p.title.replace(/"/g, '&quot;')}">
+              <img src="${p.thumb}" alt="Representative figure for ${p.title.replace(/"/g, '&quot;')}" loading="lazy">
+            </div>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="pub-venue-pill">${p.venueShort}</span>
+              </div>
+              <h4 class="pub-title">${titleEl}</h4>
+              <p class="pub-authors">${p.authorsHtml}</p>
+              <p class="pub-journal">${p.venueFull}</p>
+              <p class="pub-desc">${p.desc}</p>
+              ${linksHtml}
+            </div>
+          </article>
+        `;
+      });
+      html += `</div>`;
+    });
+    container.innerHTML = html;
+  }
+
+  function setupFilterGroup(filterContainerId, listContainerId) {
+    const filterEl = document.getElementById(filterContainerId);
+    if (!filterEl) return;
+    renderPublications(listContainerId, "all");
+    filterEl.addEventListener("click", e => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      filterEl.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderPublications(listContainerId, btn.dataset.filter);
+    });
+  }
+
+  setupFilterGroup("homePubFilters", "homePubList");
+  setupFilterGroup("pagePubFilters", "pagePubList");
+
+  // Expandable sections (Bio & News)
+  function setupToggle(btnId, contentId) {
+    const btn = document.getElementById(btnId);
+    const content = document.getElementById(contentId);
+    if (!btn || !content) return;
+    btn.addEventListener("click", () => {
+      const expanded = content.classList.toggle("expanded");
+      btn.textContent = expanded ? "Less <" : "More >";
+      btn.setAttribute("aria-expanded", String(expanded));
+    });
+  }
+  setupToggle("bioMoreBtn", "bioMoreContent");
+  setupToggle("newsMoreBtn", "newsMoreContent");
+
+  // Hash routing (#/, #/publications, #/experience)
+  const ROUTES = {
+    "": "home",
+    "#": "home",
+    "#/": "home",
+    "#/publications": "publications",
+    "#/experience": "experience"
+  };
+
+  function applyRoute() {
+    const hash = window.location.hash || "#/";
+    const route = ROUTES[hash] || "home";
+    document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
+    const target = document.getElementById("view-" + route);
+    if (target) target.classList.add("active");
+    document.querySelectorAll(".nav-links a[data-route]").forEach(a => {
+      a.classList.toggle("active", a.dataset.route === route);
+    });
+    document.getElementById("navLinks").classList.remove("open");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  window.addEventListener("hashchange", applyRoute);
+  applyRoute();
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById("navToggle");
+  const navLinks = document.getElementById("navLinks");
+  navToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+
+  // Sticky navbar shadow & Back-to-top visibility
+  const topNav = document.getElementById("topNav");
+  const backToTop = document.getElementById("backToTop");
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY;
+    topNav.classList.toggle("scrolled", y > 16);
+    backToTop.classList.toggle("visible", y > 320);
+  }, { passive: true });
+
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // Lightbox for cartoon publication teasers
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  document.addEventListener("click", e => {
+    const thumb = e.target.closest(".pub-thumb");
+    if (!thumb) return;
+    lightboxImg.src = thumb.dataset.lightboxSrc;
+    lightboxImg.alt = thumb.dataset.lightboxCaption;
+    lightboxCaption.textContent = thumb.dataset.lightboxCaption;
+    lightbox.classList.add("open");
+  });
+  function closeLightbox() { lightbox.classList.remove("open"); }
+  document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+
+  // Dynamic footer year
+  document.getElementById("yearSpan").textContent = Math.max(2026, new Date().getFullYear());
+</script>
 </body>
 </html>
